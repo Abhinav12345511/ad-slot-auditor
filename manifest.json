@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Ad Slot Auditor",
+  "version": "1.0.0",
+  "description": "Audit Google Publisher Tag ad slots (div IDs, sizes, ad-unit paths) across a list of URLs in desktop and mobile, then export a CSV.",
+  "permissions": ["tabs", "scripting", "downloads", "storage", "debugger"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ad Slot Auditor"
+  }
+}

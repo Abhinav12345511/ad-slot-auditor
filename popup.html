@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="bar-text">
+      <h1>Ad Slot Auditor</h1>
+      <p>GPT slots &rarr; CSV, across a URL list</p>
+    </div>
+  </header>
+
+  <main>
+    <label class="field">
+      <span class="field-label">URLs <em>one per line</em></span>
+      <textarea id="urls" spellcheck="false" placeholder="https://www.example.com/
+https://www.example.com/results
+https://sub.example.com/page"></textarea>
+    </label>
+
+    <div class="row">
+      <span class="field-label">Viewports</span>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="vp-desktop" checked /> Desktop <i>1440&times;900</i></label>
+        <label class="chk"><input type="checkbox" id="vp-mobile" checked /> Mobile <i>414&times;896</i></label>
+      </div>
+    </div>
+
+    <label class="chk inline"><input type="checkbox" id="accurate-mobile" /> Accurate mobile emulation <i>true device metrics + mobile UA &middot; adds a debug banner</i></label>
+
+    <div class="row">
+      <label class="field-label" for="wait">Wait per page</label>
+      <div class="wait">
+        <input type="range" id="wait" min="3" max="30" step="1" value="15" />
+        <output id="wait-out">15s</output>
+      </div>
+    </div>
+
+    <label class="chk inline"><input type="checkbox" id="hard-refresh" checked /> Hard refresh each page <i>bypass cache before reading</i></label>
+    <label class="chk inline"><input type="checkbox" id="close-window" checked /> Close the audit window when finished</label>
+
+    <div class="actions">
+      <button id="run" class="primary">Run audit</button>
+      <button id="stop" class="ghost" hidden>Stop</button>
+    </div>
+
+    <section id="status" class="status" hidden>
+      <div class="progress"><div id="bar" class="progress-fill"></div></div>
+      <div class="status-line"><span id="count">0 / 0</span><span id="phase"></span></div>
+      <pre id="log" class="log" aria-live="polite"></pre>
+      <button id="download" class="ghost" hidden>Download CSV again</button>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
