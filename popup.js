@@ -77,11 +77,18 @@ chrome.runtime.onMessage.addListener((msg) => {
   if (msg && msg.type === "STATE") applyState(msg.state);
 });
 
+function normalizeUrl(u) {
+  if (/^https?:\/\//i.test(u)) return u;
+  if (u.startsWith("//")) return "https:" + u;
+  return "https://" + u;
+}
+
 els.run.addEventListener("click", () => {
   const urls = els.urls.value
     .split("\n")
     .map((u) => u.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .map(normalizeUrl);
 
   if (!urls.length) {
     els.status.hidden = false;
