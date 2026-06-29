@@ -17,6 +17,7 @@ const els = {
   phase: $("phase"),
   log: $("log"),
   download: $("download"),
+  clearUrls: $("clear-urls"),
 };
 
 // Restore saved inputs
@@ -106,6 +107,12 @@ els.run.addEventListener("click", () => {
   els.status.hidden = false;
   renderLog([{ kind: "dim", text: "Starting\u2026" }]);
   chrome.runtime.sendMessage({ type: "START", urls, opts });
+});
+
+els.clearUrls.addEventListener("click", () => {
+  els.urls.value = "";
+  chrome.storage.local.remove("urls");
+  els.urls.focus();
 });
 
 els.stop.addEventListener("click", () => {
