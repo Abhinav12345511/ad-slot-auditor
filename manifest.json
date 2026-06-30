@@ -3,11 +3,13 @@
   "name": "Ad Slot Auditor",
   "version": "1.0.0",
   "description": "Audit Google Publisher Tag ad slots (div IDs, sizes, ad-unit paths) across a list of URLs in desktop and mobile, then export a CSV.",
-  "permissions": ["tabs", "scripting", "downloads", "storage", "debugger"],
+  "permissions": ["tabs", "scripting", "downloads", "storage", "debugger", "alarms"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "background": { "service_worker": "background.js" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Ad Slot Auditor"
+    "default_title": "Ad Slot Auditor",
+    "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
   }
 }

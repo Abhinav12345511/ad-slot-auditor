@@ -2,6 +2,13 @@
 let state = null;
 let cancel = false;
 
+// Keep the MV3 service worker alive while an audit is running.
+// Chrome terminates idle service workers after ~30 s; the alarm fires
+// every 20 s so there is always recent activity and the worker stays up.
+chrome.alarms.onAlarm.addListener((alarm) => { if (alarm.name === "keepAlive") { /* no-op heartbeat */ } });
+function startKeepAlive() { chrome.alarms.create("keepAlive", { periodInMinutes: 1 / 3 }); }
+function stopKeepAlive()  { chrome.alarms.clear("keepAlive"); }
+
 const VIEWPORTS = {
   desktop: { w: 1440, h: 900 },
   mobile: { w: 414, h: 896 },
@@ -249,6 +256,7 @@ function shortUrl(u) {
 // ---------- Main job ----------
 async function runJob(urls, opts) {
   cancel = false;
+  startKeepAlive();
   const passes = [];
   if (opts.desktop) passes.push("desktop");
   if (opts.mobile) passes.push("mobile");
@@ -355,6 +363,7 @@ async function runJob(urls, opts) {
   if (attachedTab) { try { await disableMobileEmulation(attachedTab); } catch {} }
   if (opts.closeWindow) { try { await chrome.windows.remove(win.id); } catch {} }
 
+  stopKeepAlive();
   state.running = false;
   state.phase = cancel ? "Stopped" : "Done";
   await push();
